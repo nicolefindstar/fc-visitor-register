@@ -1,8 +1,8 @@
 /* FC visitor register: data rules with no screen code, so they can be tested with `node core.test.js`. */
 (function (root) {
   'use strict';
-  var VERSION = '1.5.0';
-  // Reasons, in screen order. If two fit, the crowd controller picks the one higher up (SOP, Table 2).
+  var VERSION = '1.5.1';
+  // Reasons, in screen order. If two fit, the crowd controller picks the one higher up (SOP, Table 4).
   // Group codes stay 'eligibility' and 'operations' so older files still compare; the screen calls them
   // About the visitor and About the FC.
   var ELIG = ['criteria', 'nser', 'cnic', 'doc', 'not_due'];

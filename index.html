@@ -65,6 +65,9 @@ svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-widt
 h2.q{font-size:26px;line-height:1.3;margin:4px 0 0;font-weight:700}
 .app[dir="rtl"] h2.q{line-height:1.6}
 .hint{font-size:16px;color:var(--fg-2);margin:0}
+.sendto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:16px;color:var(--fg-2)}
+.sendto b{color:var(--fg);font-weight:600;word-break:break-all}
+.sendto .iconbtn{height:40px;margin-inline-start:auto}
 .opts{display:grid;gap:12px}
 .opts.two{grid-template-columns:1fr 1fr}
 .opts.list{gap:6px}
@@ -205,7 +208,7 @@ en:{
  by_hour:'Arrivals by hour', top_r:'Main reasons for no service', none_yet:'None yet',
  close_warn:'{n} visits are still open. At closing time, tap Close the day: they will be marked “left without exit check”.',
  close_btn:'Close the day', closed_now:'Open visits closed. Now send today’s file.',
- send:'Send today’s file', send_h:'Send it every evening to ISU by WhatsApp or email.', share_fail:'Sharing is not available here, so the file was saved to Downloads. Send it from there.',
+ send:'Send today’s file', send_h:'Send it every evening to ISU by WhatsApp or email.', send_to:'Send to ISU', copy_email:'Copy email', copied:'Copied', share_fail:'Sharing is not available here, so the file was saved to Downloads. Send it from there.',
  earlier:'Earlier days', send_again:'Send', visits_n:'{n} visits', not_sent:'Not sent', sent:'Sent {t}', settings:'Tablet settings',
  pin_t:'Supervisor PIN', pin_bad:'Wrong PIN',
  who_t:'Who to count', who_yes:'Count', who_no:'Do not count',
@@ -247,7 +250,7 @@ ur:{
  by_hour:'ہر گھنٹے میں آمد', top_r:'سروس نہ ملنے کی بڑی وجوہات', none_yet:'ابھی کوئی نہیں',
  close_warn:'{n} وزٹ ابھی کھلے ہیں۔ مرکز بند ہوتے وقت ’دن ختم کریں‘ دبائیں: انہیں ’روانگی درج نہیں ہوئی‘ لکھا جائے گا۔',
  close_btn:'دن ختم کریں', closed_now:'کھلے وزٹ بند کر دیے گئے۔ اب آج کی فائل بھیجیں۔',
- send:'آج کی فائل بھیجیں', send_h:'ہر شام واٹس ایپ یا ای میل کے ذریعے آئی ایس یو کو بھیجیں۔', share_fail:'یہاں شیئر کی سہولت نہیں، اس لیے فائل ڈاؤن لوڈز میں محفوظ کر دی گئی۔ وہاں سے بھیجیں۔',
+ send:'آج کی فائل بھیجیں', send_to:'آئی ایس یو کو بھیجیں', copy_email:'ای میل کاپی کریں', copied:'کاپی ہو گیا', send_h:'ہر شام واٹس ایپ یا ای میل کے ذریعے آئی ایس یو کو بھیجیں۔', share_fail:'یہاں شیئر کی سہولت نہیں، اس لیے فائل ڈاؤن لوڈز میں محفوظ کر دی گئی۔ وہاں سے بھیجیں۔',
  earlier:'پچھلے دن', send_again:'بھیجیں', visits_n:'{n} وزٹ', not_sent:'نہیں بھیجی', sent:'بھیج دی {t}', settings:'ٹیبلٹ کی ترتیبات',
  pin_t:'سپروائزر پن', pin_bad:'غلط پن',
  who_t:'کسے گننا ہے', who_yes:'گنیں', who_no:'نہ گنیں',
@@ -314,6 +317,9 @@ function backBtn(to,keep){return '<button class="back" data-act="'+(keep?'goKeep
 function counts(){var o=open().filter(function(v){return v.status==='in';}).length,a=S.visits.filter(function(v){return v.arr;}).length;
   return '<div class="counts"><div><b>'+o+'</b><span>'+t('inside')+'</span></div><div><b>'+a+'</b><span>'+t('today')+'</span></div></div>';}
 function foot(){return '<nav class="foot"><button class="iconbtn" data-act="go" data-v="help">'+ic('help')+t('who')+'</button><button class="iconbtn" data-act="go" data-v="summary">'+ic('moon')+t('close')+'</button></nav>';}
+var ISU_EMAIL='nicole.wu@wfp.org';
+function sendTo(){return {email:(S.cfg&&S.cfg.send_email)||ISU_EMAIL,wa:(S.cfg&&S.cfg.send_wa)||''};}
+function sendToBox(){var d=sendTo();return '<div class="sendto"><span>'+t('send_to')+'</span><b class="ltr">'+esc(d.email)+'</b>'+(d.wa?'<b class="ltr">WhatsApp: '+esc(d.wa)+'</b>':'')+'<button class="iconbtn" data-act="copyemail">'+t(ui.copied?'copied':'copy_email')+'</button></div>';}
 function sendBtn(day,label,main){return '<button class="'+(main?'btn-main':'btn-line')+'" data-act="send" data-v="'+day+'">'+(main?ic('send'):'')+label+'</button>';}
 
 var screens={
@@ -332,6 +338,8 @@ var screens={
    '<div class="field"><label>Home screen</label>'+seg('layout',[['A','Two big buttons'],['B','Live number board']])+'</div>'+
    '<div class="field"><label>Visitor number</label>'+seg('idMode',[['slip','App gives a number'],['card','Numbered cards']])+'</div>'+
    '<div class="field"><label for="f-pin">Supervisor PIN</label><small>4 digits. Needed to open these settings again.</small><input id="f-pin" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required value="'+esc(c.pin)+'"></div>'+
+   '<div class="field"><label for="f-mail">Send files to (email)</label><small>Shown on the end-of-day screen so the crowd controller knows where to send the file.</small><input id="f-mail" name="send_email" type="email" autocapitalize="off" spellcheck="false" value="'+esc(c.send_email||ISU_EMAIL)+'"></div>'+
+   '<div class="field"><label for="f-wa">ISU WhatsApp (optional)</label><small>The number or group name to send the file to on WhatsApp.</small><input id="f-wa" name="send_wa" maxlength="40" value="'+esc(c.send_wa||'')+'"></div>'+
    '<div class="field"><label for="f-up">Upload address (optional)</label><small>The secret link from ISU. With it, the tablet sends its records by itself whenever it is online. Leave empty to send the daily file by WhatsApp or email only.</small><input id="f-up" name="upload_url" type="url" inputmode="url" autocapitalize="off" spellcheck="false" value="'+esc(c.upload_url||'')+'"></div>'+
    '<div class="err-t" role="alert">'+esc(e)+'</div><button class="btn-main" type="submit">Save and start</button></form></main>';
  },
@@ -425,7 +433,7 @@ var screens={
    (S.cfg.upload_url?(uploading?'<div class="alert">…</div>':upErr==='offline'?'<div class="alert">'+t('up_off')+'</div>':upErr?'<div class="alert err">'+t('up_err',{e:esc(upErr)})+'</div>':
        !pendingN?'<div class="alert ok">'+t('up_done',{t:S.lastUpload?C.hhmm(S.lastUpload):''})+'</div>':'')+
      (pendingN?'<button class="btn-main" data-act="upnow">'+t('up_now')+' ('+pendingN+')</button>':''):'')+
-   sendBtn(S.day,t('send'),!S.cfg.upload_url&&(!s.open||c.closed))+'<p class="hint">'+t('send_h')+(sentAt?' '+t('sent',{t:C.hhmm(sentAt)}):'')+'</p>'+
+   sendToBox()+sendBtn(S.day,t('send'),!S.cfg.upload_url&&(!s.open||c.closed))+'<p class="hint">'+t('send_h')+(sentAt?' '+t('sent',{t:C.hhmm(sentAt)}):'')+'</p>'+
    '<div class="sec">'+t('by_hour')+'</div>'+(hs.length?'<div class="bars">'+hs.map(function(h){return '<div class="r'+(h===peak?' peak':'')+'"><span class="ltr">'+C.pad2(h)+':00</span><div class="t"><b style="width:'+(s.hours[h]/mx*100)+'%"></b></div><span class="n">'+s.hours[h]+'</span></div>';}).join('')+'</div>':'<div class="empty">'+t('none_yet')+'</div>')+
    (days.length?'<div class="sec">'+t('earlier')+'</div><div class="days">'+days.map(function(d){var a=S.archive[d],st=S.sentAt&&S.sentAt[d];
      return '<div class="d"><span class="ltr">'+d+'<small>'+t('visits_n',{n:a.visits.length})+', '+(st?t('sent',{t:C.hhmm(st)}):t('not_sent'))+'</small></span><button class="iconbtn" data-act="send" data-v="'+d+'">'+t('send_again')+'</button></div>';}).join('')+'</div>':'')+
@@ -461,7 +469,7 @@ function markSent(day){S.sentAt=S.sentAt||{};S.sentAt[day]=Date.now();persist();
 function send(day){
   var f=fileFor(day);
   if(navigator.canShare&&navigator.canShare({files:[f]})){
-    navigator.share({files:[f],title:f.name}).then(function(){markSent(day);go('summary');},function(){/* cancelled: nothing sent */});
+    navigator.share({files:[f],title:f.name,text:f.name+' for ISU ('+sendTo().email+')'}).then(function(){markSent(day);go('summary');},function(){/* cancelled: nothing sent */});
     return;
   }
   var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
@@ -475,6 +483,7 @@ function saveSetup(e){
   d.tablet=Math.min(9,Math.max(1,parseInt(fd.get('tablet'),10)||1));d.pin=String(fd.get('pin'));
   if(!d.fc_code||!d.fc_name)return go('setup',{err:'Enter the FC code and name.'});
   if(!/^\d{4}$/.test(d.pin))return go('setup',{err:'The PIN must be 4 digits.'});
+  d.send_email=String(fd.get('send_email')||'').trim()||ISU_EMAIL;d.send_wa=String(fd.get('send_wa')||'').trim();
   d.upload_url=String(fd.get('upload_url')||'').trim();
   if(d.upload_url&&!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(d.upload_url))return go('setup',{err:'The upload address must start with https://'});
   if(S.cfg)return finishSetup(d);
@@ -530,6 +539,7 @@ var act={
  closeday:function(){write(function(){C.closeOpen(S,Date.now());});go('summary',{closed:true});upload();},
  upnow:function(){upload(true);render();},
  send:function(d){send(d);},
+ copyemail:function(){var e=sendTo().email;try{navigator.clipboard.writeText(e).then(function(){ui.copied=1;render();setTimeout(function(){ui.copied=0;render();},2000);},function(){});}catch(x){}},
  settings:function(){go('pin',{val:''});},
  seg:function(v){var p=v.split('|');ui.draft[p[0]]=p[1];
   [].forEach.call(document.querySelectorAll('[data-seg="'+p[0]+'"] button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===v));});}

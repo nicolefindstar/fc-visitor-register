@@ -1,9 +1,15 @@
 /* FC visitor register: data rules with no screen code, so they can be tested with `node core.test.js`. */
 (function (root) {
   'use strict';
-  var VERSION = '1.4.0';
-  var ELIG = ['not_elig', 'pmt', 'docs', 'dup', 'criteria'];
-  var OPS = ['system', 'crowd', 'staff', 'food', 'another_day', 'left'];
+  var VERSION = '1.5.0';
+  // Reasons, in screen order. If two fit, the crowd controller picks the one higher up (SOP, Table 2).
+  // Group codes stay 'eligibility' and 'operations' so older files still compare; the screen calls them
+  // About the visitor and About the FC.
+  var ELIG = ['criteria', 'nser', 'cnic', 'doc', 'not_due'];
+  var OPS = ['system', 'food', 'full'];
+  // Reason codes used up to version 1.4, still read from older daily files.
+  var OLD = { not_elig: 'eligibility', pmt: 'eligibility', docs: 'eligibility', dup: 'eligibility', left: 'operations',
+    crowd: 'operations', staff: 'operations', another_day: 'operations' };
   var KEEP_DAYS = 30;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -36,7 +42,7 @@
   }
   function stepOut(v) { v.status = 'out'; v.outs += 1; }
   function stepIn(v) { v.status = 'in'; }
-  function reasonGroup(r) { return ELIG.indexOf(r) > -1 ? 'eligibility' : OPS.indexOf(r) > -1 ? 'operations' : 'other'; }
+  function reasonGroup(r) { return ELIG.indexOf(r) > -1 ? 'eligibility' : OPS.indexOf(r) > -1 ? 'operations' : OLD[r] || 'other'; }
 
   // v is null when the visitor has no number: the exit is still saved, without a match.
   function leave(state, v, outcome, detail, now) {
@@ -138,10 +144,12 @@
     turned_away: { true: 'Yes', false: 'No' },
     outcome: { served: 'Served', not_served: 'Not served', no_exit: 'No exit check' },
     service: { reg: 'Registered (new)', fu: 'Follow-up done', info: 'Information or counselling', ref: 'Referred elsewhere' },
-    reason_group: { eligibility: 'Eligibility', operations: 'FC operations', other: 'Other' },
-    reason: { not_elig: 'Not eligible', pmt: 'PMT, NSER or Kafaalat issue', docs: 'Documents missing', dup: 'Already registered',
-      criteria: 'Pregnancy or child age criteria not met', system: 'System or internet down', crowd: 'Too many people today',
-      staff: 'Staff not available', food: 'Food not available', another_day: 'Told to come another day', left: 'Left before their turn', other: 'Other reason' }
+    reason_group: { eligibility: 'About the visitor', operations: 'About the FC', other: 'Other' },
+    reason: { criteria: 'Age or pregnancy criteria', nser: 'NSER or PMT score', cnic: 'CNIC or NADRA check', doc: 'Other document (B-form etc.)',
+      not_due: 'Date not due yet', system: 'System not working', food: 'No food in stock', full: 'FC full today', other: 'Other reason',
+      not_elig: 'Not eligible (before v1.5)', pmt: 'PMT, NSER or Kafaalat issue (before v1.5)', docs: 'Documents missing (before v1.5)',
+      dup: 'Already registered (before v1.5)', left: 'Left before their turn (before v1.5)', crowd: 'Too many people today (before v1.5)',
+      staff: 'Staff not available (before v1.5)', another_day: 'Told to come another day (before v1.5)' }
   };
 
   function parseCSV(text) { // quotes, doubled quotes, CRLF

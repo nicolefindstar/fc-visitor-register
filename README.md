@@ -1,8 +1,8 @@
-# FC visitor register (pilot app, v1.3.0)
+# FC visitor register (pilot app, v1.5.0)
 
 Android tablet app for crowd controllers at BNP facilitation centres. It records when each visitor
-arrives, when they leave, and whether they were served (and if not, why). Design and reasons:
-`../01_Prototype/FC_visitor_app_design_plan.html`.
+arrives, when they leave, and whether they were served (and if not, why). How it works and why:
+`../03_Introduction/FC_visitor_app_introduction.html`; pilot plan and SOP in `../01_Pilot` and `../04_Deployment`.
 
 It is a web app: it is installed from a link, works without internet after the first visit,
 and keeps every record on the tablet. Each evening the crowd controller sends the day's CSV file

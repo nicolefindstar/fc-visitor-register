@@ -80,7 +80,7 @@ assert.deepStrictEqual([p.length, p[0].day, p[0].rows[0].outcome], [1, '2026-11-
 // turned away at the gate: counted as arrived and not served, kept out of exit capture and time at FC
 const s4 = C.emptyState(T0); s4.cfg = { fc_code: 'PB014', fc_name: 'Lahore', tablet: 1 };
 const g1 = C.arrive(s4, 'N', null, T0); C.leave(s4, g1, 'served', 'reg', T0 + 40 * MIN);
-C.turnAway(s4, 'N', 'not_elig', T0 + 5 * MIN); C.turnAway(s4, 'F', 'crowd', T0 + 6 * MIN);
+C.turnAway(s4, 'N', 'nser', T0 + 5 * MIN); C.turnAway(s4, 'F', 'crowd', T0 + 6 * MIN);
 st = C.stats(s4.visits);
 assert.deepStrictEqual([st.arrived, st.served, st.notServed, st.gate, st.capture, st.medianMs, st.open], [3, 1, 2, 2, 100, 40 * MIN, 0]);
 const gcsv = C.toCSV(s4.cfg, s4.day, s4.visits), grows = C.readDaily(gcsv).rows;
@@ -93,3 +93,15 @@ const oldFile = gcsv.split('\r\n').map(l => l.replace(/,(true|false|turned_away)
 assert.ok(!C.readDaily(oldFile).error);
 
 console.log('core.test.js: all checks passed');
+
+// v1.5 reasons: new codes grouped; codes from older files still grouped; no code in both groups
+assert.strictEqual(C.reasonGroup('cnic'), 'eligibility');
+assert.strictEqual(C.reasonGroup('crowd'), 'operations');
+assert.strictEqual(C.reasonGroup('full'), 'operations');
+assert.strictEqual(C.reasonGroup('not_due'), 'eligibility');
+assert.strictEqual(C.reasonGroup('left'), 'operations');
+assert.strictEqual(C.reasonGroup('pmt'), 'eligibility');
+assert.strictEqual(C.reasonGroup('criteria'), 'eligibility');
+assert.strictEqual(C.ELIG.filter(function (r) { return C.OPS.indexOf(r) > -1; }).length, 0);
+C.ELIG.concat(C.OPS, ['other']).forEach(function (r) { assert.ok(C.LABELS.reason[r], 'label for ' + r); });
+console.log('v1.5 reason checks passed');

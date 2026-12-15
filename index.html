@@ -67,6 +67,12 @@ h2.q{font-size:26px;line-height:1.3;margin:4px 0 0;font-weight:700}
 .hint{font-size:16px;color:var(--fg-2);margin:0}
 .opts{display:grid;gap:12px}
 .opts.two{grid-template-columns:1fr 1fr}
+.opts.list{gap:6px}
+.opts.list .opt{min-height:44px;padding:6px 14px;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.main.tight{gap:8px;padding-top:8px}
+.main.tight .back{min-height:36px}
+.main.tight h2.q{font-size:21px}
+.main.tight .grp{margin:4px 0 -2px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border:1px solid #cccccc;border-radius:6px;background:#fff;text-align:start;font-size:18px;font-weight:600}
 .opt svg.i{color:var(--primary)}
 .opt:active{background:var(--primary-50)}
@@ -189,9 +195,9 @@ en:{
  q_out:'Did you get the service today?', yes:'Yes, got the service', no:'No, did not get it', later:'Not finished, coming back today',
  arrived_at:'Arrived', at_fc:'At FC', no_match:'No arrival record',
  q_svc:'Which service?', svc_reg:'Registered (new)', svc_fu:'Follow-up done', svc_info:'Information or counselling', svc_ref:'Referred elsewhere',
- q_reason:'What is the main reason?', g_elig:'Eligibility', g_ops:'FC operations',
- r_not_elig:'Not eligible', r_pmt:'PMT, NSER or Kafaalat issue', r_docs:'Documents missing', r_dup:'Already registered', r_criteria:'Pregnancy or child age criteria not met',
- r_system:'System or internet down', r_crowd:'Too many people today', r_staff:'Staff not available', r_food:'Food not available', r_another_day:'Told to come another day', r_left:'Left before their turn', r_other:'Other reason',
+ q_reason:'What is the main reason?', g_elig:'About the visitor', g_ops:'About the FC',
+ r_criteria:'Age or pregnancy criteria', r_nser:'NSER or PMT score', r_cnic:'CNIC or NADRA check', r_doc:'Other document (B-form etc.)', r_not_due:'Date not due yet',
+ r_system:'System not working', r_food:'No food in stock', r_full:'FC full today', r_other:'Other reason',
  done_exit:'Visit {n} closed', done_exit_nm:'Exit recorded', gate:'Turned away at the gate', gate_s:'Sent back without a number', h_gate:'Then choose the main reason they were sent back.', q_reason_gate:'Why were they sent back?', done_gate:'Counted: turned away at the gate', s_gate:'{n} at the gate', done_out:'Number {n} is out. They keep the number.', done_back:'Welcome back, number {n}',
  time_fc:'Time at FC: {d}', out_q:'Number {n} went out earlier today', out_back:'Back inside now', out_leave:'Leaving for good',
  b_inside:'Inside now', b_inside_h:'Tap a number when that person leaves', b_out:'Out, coming back today', b_none:'Nobody here yet',
@@ -231,9 +237,9 @@ ur:{
  q_out:'کیا آج سروس مل گئی؟', yes:'جی ہاں، سروس مل گئی', no:'نہیں، سروس نہیں ملی', later:'کام باقی ہے، آج واپس آئیں گے',
  arrived_at:'آمد', at_fc:'مرکز میں وقت', no_match:'آمد کا ریکارڈ نہیں',
  q_svc:'کون سی سروس ملی؟', svc_reg:'رجسٹریشن ہو گئی (نئی)', svc_fu:'فالو اپ مکمل', svc_info:'معلومات یا مشاورت', svc_ref:'کہیں اور ریفر کیا گیا',
- q_reason:'سروس نہ ملنے کی بنیادی وجہ کیا ہے؟', g_elig:'اہلیت سے متعلق', g_ops:'مرکز کے انتظام سے متعلق',
- r_not_elig:'اہل نہیں', r_pmt:'پی ایم ٹی، این ایس ای آر یا کفالت کا مسئلہ', r_docs:'کاغذات مکمل نہیں', r_dup:'پہلے سے رجسٹرڈ', r_criteria:'حمل یا بچے کی عمر کی شرط پوری نہیں',
- r_system:'سسٹم یا انٹرنیٹ بند', r_crowd:'آج رش بہت زیادہ تھا', r_staff:'عملہ موجود نہیں', r_food:'خوراک دستیاب نہیں', r_another_day:'کسی اور دن آنے کا کہا گیا', r_left:'باری سے پہلے چلے گئے', r_other:'کوئی اور وجہ',
+ q_reason:'سروس نہ ملنے کی بنیادی وجہ کیا ہے؟', g_elig:'آنے والے سے متعلق', g_ops:'مرکز سے متعلق',
+ r_criteria:'عمر یا حمل کی شرط پوری نہیں', r_nser:'این ایس ای آر یا پی ایم ٹی سکور', r_cnic:'شناختی کارڈ یا نادرا تصدیق', r_doc:'دیگر کاغذ (ب فارم وغیرہ)', r_not_due:'ابھی تاریخ نہیں آئی',
+ r_system:'سسٹم کام نہیں کر رہا', r_food:'خوراک ختم تھی', r_full:'آج مرکز میں گنجائش نہیں رہی', r_other:'کوئی اور وجہ',
  done_exit:'وزٹ {n} مکمل', done_exit_nm:'روانگی درج ہو گئی', gate:'گیٹ سے واپس بھیجا گیا', gate_s:'نمبر دیے بغیر واپس بھیجا', h_gate:'پھر واپس بھیجنے کی بنیادی وجہ منتخب کریں۔', q_reason_gate:'انہیں واپس کیوں بھیجا گیا؟', done_gate:'درج ہو گیا: گیٹ سے واپس بھیجا گیا', s_gate:'ان میں سے {n} گیٹ سے', done_out:'نمبر {n} باہر گئے ہیں۔ نمبر ان کے پاس رہے گا۔', done_back:'خوش آمدید، نمبر {n}',
  time_fc:'مرکز میں وقت: {d}', out_q:'نمبر {n} آج پہلے باہر گئے تھے', out_back:'اب واپس اندر آ گئے', out_leave:'اب گھر جا رہے ہیں',
  b_inside:'اس وقت اندر', b_inside_h:'جو جا رہا ہو، اس کا نمبر دبائیں', b_out:'باہر گئے، آج واپس آئیں گے', b_none:'ابھی کوئی نہیں آیا',
@@ -388,10 +394,9 @@ var screens={
  reason:function(){
   function b(k){return '<button class="opt" data-act="reason" data-v="'+k+'">'+t('r_'+k)+'</button>';}
   var g=ui.ctx.gate;
-  return topbar()+'<main class="main">'+(g?backBtn('home'):backBtn('outcome',1))+'<h2 class="q">'+t(g?'q_reason_gate':'q_reason')+'</h2>'+
-   '<div class="grp">'+t('g_elig')+'</div><div class="opts two">'+C.ELIG.map(b).join('')+'</div>'+
-   '<div class="grp">'+t('g_ops')+'</div><div class="opts two">'+C.OPS.map(b).join('')+'</div>'+
-   '<div class="opts">'+b('other')+'</div></main>';
+  return topbar()+'<main class="main tight">'+(g?backBtn('home'):backBtn('outcome',1))+'<h2 class="q">'+t(g?'q_reason_gate':'q_reason')+'</h2>'+
+   '<div class="grp">'+t('g_elig')+'</div><div class="opts list">'+C.ELIG.map(b).join('')+'</div>'+
+   '<div class="grp">'+t('g_ops')+'</div><div class="opts list">'+C.OPS.map(b).join('')+b('other')+'</div></main>';
  },
  doneExit:function(){var c=ui.ctx;
   return topbar()+'<main class="main"><div class="done"><div class="tick">'+ic('check')+'</div><div class="msg">'+esc(c.msg)+'</div>'+
@@ -413,7 +418,7 @@ var screens={
   return topbar()+'<main class="main">'+backBtn()+'<h2 class="q">'+t('sum_t')+'</h2>'+
    '<div class="sumgrid"><div class="key"><b>'+s.notServed+'</b><span>'+t('s_not')+(s.gate?'<br>'+t('s_gate',{n:s.gate}):'')+'</span></div><div><b>'+s.served+'</b><span>'+t('s_served')+'</span></div><div><b>'+s.arrived+'</b><span>'+t('s_arr')+'</span></div>'+
    '<div><b>'+s.open+'</b><span>'+t('s_open')+'</span></div><div><b>'+(s.medianMs!=null?dur(s.medianMs):'–')+'</b><span>'+t('s_med')+'</span></div><div><b>'+(s.capture!=null?s.capture+'%':'–')+'</b><span>'+t('s_cap')+'</span></div></div>'+
-   '<div class="sec">'+t('top_r')+'</div>'+(rs.length?'<div class="bars">'+rs.map(function(k){return '<div class="r" style="grid-template-columns:1fr 120px 34px"><span>'+t('r_'+k)+'</span><div class="t"><b style="width:'+(s.reasons[k]/rmx*100)+'%"></b></div><span class="n">'+s.reasons[k]+'</span></div>';}).join('')+'</div>':'<div class="empty">'+t('none_yet')+'</div>')+
+   '<div class="sec">'+t('top_r')+'</div>'+(rs.length?'<div class="bars">'+rs.map(function(k){return '<div class="r" style="grid-template-columns:1fr 120px 34px"><span>'+(t('r_'+k)||C.LABELS.reason[k]||k)+'</span><div class="t"><b style="width:'+(s.reasons[k]/rmx*100)+'%"></b></div><span class="n">'+s.reasons[k]+'</span></div>';}).join('')+'</div>':'<div class="empty">'+t('none_yet')+'</div>')+
    (c.closed?'<div class="alert ok">'+t('closed_now')+'</div>':s.open?'<div class="alert">'+t('close_warn',{n:s.open})+'</div>':'')+
    (c.shareFail?'<div class="alert err">'+t('share_fail')+'</div>':'')+
    (s.open?'<button class="btn-line" data-act="closeday">'+t('close_btn')+'</button>':'')+

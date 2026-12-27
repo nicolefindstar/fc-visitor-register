@@ -335,7 +335,7 @@ var screens={
    '<h2 class="q">Set up this tablet</h2><p class="hint">For the FC supervisor. Done once per tablet; the crowd controller does not need this screen.</p>'+
    '<form class="form" id="setup" autocomplete="off">'+
    (S.cfg?'':'<div class="field"><label for="f-acc">Access code</label><small>From ISU. Asked only the first time this tablet is set up.</small><input id="f-acc" name="access" required autocapitalize="characters" spellcheck="false" value="'+esc(c.access||'')+'"></div>')+
-   '<div class="field"><label for="f-code">FC code</label><small>As used in BNP reports, for example PB014</small><input id="f-code" name="fc_code" required maxlength="12" value="'+esc(c.fc_code)+'"></div>'+
+   '<div class="field"><label for="f-code">FC code</label><small>The FC\u2019s code from the BNP FC master list (BISP app site ID), for example 1845. Ask ISU if unsure.</small><input id="f-code" name="fc_code" required maxlength="12" value="'+esc(c.fc_code)+'"></div>'+
    '<div class="field"><label for="f-name">FC name</label><small>Shown at the top of every screen</small><input id="f-name" name="fc_name" required maxlength="40" value="'+esc(c.fc_name)+'"></div>'+
    '<div class="field"><label for="f-tab">Tablet number at this FC</label><small>1 for the first tablet. Tablet 2 gives numbers from 501, so numbers never repeat.</small><input id="f-tab" name="tablet" type="number" inputmode="numeric" min="1" max="9" required value="'+esc(c.tablet)+'"></div>'+
    '<div class="field"><label>Language for the crowd controller</label>'+seg('lang',[['ur','اردو'],['en','English']])+'</div>'+

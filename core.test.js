@@ -105,3 +105,19 @@ assert.strictEqual(C.reasonGroup('criteria'), 'eligibility');
 assert.strictEqual(C.ELIG.filter(function (r) { return C.OPS.indexOf(r) > -1; }).length, 0);
 C.ELIG.concat(C.OPS, ['other']).forEach(function (r) { assert.ok(C.LABELS.reason[r], 'label for ' + r); });
 console.log('v1.5 reason checks passed');
+
+// v1.6 reasons: 'doc', 'system' and 'food' split into sub-reasons; the single-level v1.5 codes still group correctly
+assert.strictEqual(C.reasonGroup('doc_preg'), 'eligibility');
+assert.strictEqual(C.reasonGroup('doc_ancpnc'), 'eligibility');
+assert.strictEqual(C.reasonGroup('doc_imm'), 'eligibility');
+assert.strictEqual(C.reasonGroup('sys_tablet'), 'operations');
+assert.strictEqual(C.reasonGroup('sys_app'), 'operations');
+assert.strictEqual(C.reasonGroup('sys_nser'), 'operations');
+assert.strictEqual(C.reasonGroup('food_mms'), 'operations');
+assert.strictEqual(C.reasonGroup('food_rutf'), 'operations');
+assert.strictEqual(C.reasonGroup('food_snf'), 'operations');
+assert.strictEqual(C.reasonGroup('doc'), 'eligibility');     // v1.5 file, read after the v1.6 split
+assert.strictEqual(C.reasonGroup('system'), 'operations');
+assert.strictEqual(C.reasonGroup('food'), 'operations');
+assert.strictEqual(C.ELIG.filter(function (r) { return C.OPS.indexOf(r) > -1; }).length, 0);
+console.log('v1.6 reason checks passed');

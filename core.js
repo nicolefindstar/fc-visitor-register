@@ -1,15 +1,18 @@
 /* FC visitor register: data rules with no screen code, so they can be tested with `node core.test.js`. */
 (function (root) {
   'use strict';
-  var VERSION = '1.5.1';
+  var VERSION = '1.6.0';
   // Reasons, in screen order. If two fit, the crowd controller picks the one higher up (SOP, Table 4).
   // Group codes stay 'eligibility' and 'operations' so older files still compare; the screen calls them
   // About the visitor and About the FC.
-  var ELIG = ['criteria', 'nser', 'cnic', 'doc', 'not_due'];
-  var OPS = ['system', 'food', 'full'];
+  // 'doc', 'system' and 'food' were split into sub-reasons on field-team feedback, December 2026 (v1.6).
+  var ELIG = ['criteria', 'nser', 'cnic', 'doc_preg', 'doc_ancpnc', 'doc_imm', 'not_due'];
+  var OPS = ['sys_tablet', 'sys_app', 'sys_nser', 'food_mms', 'food_rutf', 'food_snf', 'full'];
   // Reason codes used up to version 1.4, still read from older daily files.
   var OLD = { not_elig: 'eligibility', pmt: 'eligibility', docs: 'eligibility', dup: 'eligibility', left: 'operations',
-    crowd: 'operations', staff: 'operations', another_day: 'operations' };
+    crowd: 'operations', staff: 'operations', another_day: 'operations',
+    // Single-level reasons used in version 1.5, before the December 2026 field-team split.
+    doc: 'eligibility', system: 'operations', food: 'operations' };
   var KEEP_DAYS = 30;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -145,8 +148,11 @@
     outcome: { served: 'Served', not_served: 'Not served', no_exit: 'No exit check' },
     service: { reg: 'Registered (new)', fu: 'Follow-up done', info: 'Information or counselling', ref: 'Referred elsewhere' },
     reason_group: { eligibility: 'About the visitor', operations: 'About the FC', other: 'Other' },
-    reason: { criteria: 'Age or pregnancy criteria', nser: 'NSER or PMT score', cnic: 'CNIC or NADRA check', doc: 'Other document (B-form etc.)',
-      not_due: 'Date not due yet', system: 'System not working', food: 'No food in stock', full: 'FC full today', other: 'Other reason',
+    reason: { criteria: 'Age or pregnancy criteria', nser: 'NSER or PMT score', cnic: 'CNIC or NADRA check',
+      doc_preg: 'Missing pregnancy verification', doc_ancpnc: 'Missing ANC/PNC documentation', doc_imm: 'Missing immunization verification',
+      not_due: 'Date not due yet', sys_tablet: 'Tablet not functional', sys_app: 'App or backend error', sys_nser: 'NSER record blocked or not updated',
+      food_mms: 'MMS not available', food_rutf: 'RUTF not available', food_snf: 'SNF not available', full: 'FC full today', other: 'Other reason',
+      doc: 'Other document, B-form etc. (before v1.6)', system: 'System not working (before v1.6)', food: 'No food in stock (before v1.6)',
       not_elig: 'Not eligible (before v1.5)', pmt: 'PMT, NSER or Kafaalat issue (before v1.5)', docs: 'Documents missing (before v1.5)',
       dup: 'Already registered (before v1.5)', left: 'Left before their turn (before v1.5)', crowd: 'Too many people today (before v1.5)',
       staff: 'Staff not available (before v1.5)', another_day: 'Told to come another day (before v1.5)' }

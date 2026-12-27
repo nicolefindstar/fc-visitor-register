@@ -1,4 +1,4 @@
-# FC visitor register (pilot app, v1.5.1)
+# FC visitor register (pilot app, v1.6.0)
 
 Android tablet app for crowd controllers at BNP facilitation centres. It records when each visitor
 arrives, when they leave, and whether they were served (and if not, why). How it works and why:

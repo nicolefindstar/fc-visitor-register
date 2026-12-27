@@ -288,7 +288,7 @@ function ic(n,cls){return '<svg class="i '+(cls||'')+'" viewBox="0 0 24 24" aria
 
 /* ---------- state and saving ---------- */
 // SHA-256 of 'fcvr:' + the access code (capitals, no spaces or dash). The code itself is kept by ISU, not here.
-var ACCESS_HASH='8df1a7dd78541e83fff3fa96851301626ab83e5074724f4d3a9ec147863ab4ed';
+var ACCESS_HASH='6adc16b1cf6e3ef042c95d9d14a8740a99d346422a2a059967a5ffcdbb1e89b2';
 var S=C.emptyState(Date.now()), ui={screen:'home',ctx:{}}, undoSnap=null, timer=null, saveFailed=false, uploading=false, upErr=null, pendingN=0;
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)S=saved;}catch(e){saveFailed=true;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false;}catch(e){saveFailed=true;}}
